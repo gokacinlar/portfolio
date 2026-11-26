@@ -210,7 +210,14 @@ module.exports = {
                     test: /[\\/]node_modules[\\/]/,
                     name: "vendors",
                     priority: 10,
-                    chunks: "all",
+                    chunks: "initial",
+                    enforce: true
+                },
+                asyncVendor: {
+                    test: /[\\/]node_modules[\\/]/,
+                    name: "async-vendors",
+                    priority: 9,
+                    chunks: "async",
                     enforce: true
                 },
                 common: {
