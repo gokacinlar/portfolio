@@ -1,7 +1,7 @@
 import type {
-	ServiceWorkerGlobalScopeLike,
 	ExtendableEventLike,
 	FetchEventLike,
+	ServiceWorkerGlobalScopeLike,
 } from "./ts/interfaces/i.global";
 import EffectiveCaching from "./utils/cache";
 

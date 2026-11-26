@@ -1,10 +1,10 @@
+import workEnglishData from "../assets/json/work-english.json";
+import featuredPlansData from "../assets/json/work-featured.json";
+import workProgrammingData from "../assets/json/work-programming.json";
+import { WorkCard, WorkFeaturedSection } from "../components/C_Work";
+import type * as iFace from "../ts/interfaces/i.global";
 import { Template } from "../utils/helpers/template";
 import Localize from "../utils/initLocalization";
-import { WorkCard, WorkFeaturedSection } from "../components/C_Work";
-import workEnglishData from "../assets/json/work-english.json";
-import workProgrammingData from "../assets/json/work-programming.json";
-import featuredPlansData from "../assets/json/work-featured.json";
-import type * as iFace from "../ts/interfaces/i.global";
 
 class WorkPage extends HTMLElement {
 	constructor() {

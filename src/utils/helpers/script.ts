@@ -1,5 +1,5 @@
-import type { ScriptOptions } from "../../ts/interfaces/i.global";
 import { WhiteListedURLs } from "../../static";
+import type { ScriptOptions } from "../../ts/interfaces/i.global";
 import { getNonce } from "./nonce";
 
 // Function to insert custom script into the page

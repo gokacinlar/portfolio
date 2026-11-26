@@ -1,14 +1,14 @@
-import Localize from "../utils/initLocalization";
+import { HtmxControls } from "../components/M_htmx";
+import type * as iface from "../ts/interfaces/i.global";
 import {
-	Routes,
 	defaultHtmxOptions,
 	NavLinkHtmxOptions,
+	Routes,
 } from "../utils/helpers/routes";
-import type * as iface from "../ts/interfaces/i.global";
-import { HtmxControls } from "../components/M_htmx";
+import Localize from "../utils/initLocalization";
 
 export const SITE_URL: string = "https://dervisoksuzoglu.xyz";
-export { Routes, defaultHtmxOptions };
+export { defaultHtmxOptions, Routes };
 
 export const navLinks = ((): iface.NavLink[] => [
 	{

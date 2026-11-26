@@ -1,28 +1,34 @@
-import {
-	PromoTitle,
-	PromoDescription,
-	PromoCard,
-	PromoSkillsShowCase,
-	PromoTeachEnglish,
-	PromoMotto,
-	PromoInterested,
-	PromoThingsISupport,
-} from "../components/C_Promo";
-import { VideoElement } from "../components/C_Video";
-import { Template } from "../utils/helpers/template";
-import { PromoFunctions } from "../utils/helpers/promo";
-import { HorizontalMiddleMouseScroll } from "../utils/helpers/scroll";
-import { ScrollRevealAction } from "../utils/helpers/scroll";
-import { colorfulBannerName } from "../utils/helpers/dom";
-import { PromoParts, Banner } from "../static";
 import posts from "../assets/json/posts.json";
 import skills from "../assets/json/promo_Skills.json";
+import {
+	PromoCard,
+	PromoDescription,
+	PromoInterested,
+	PromoMotto,
+	PromoSkillsShowCase,
+	PromoTeachEnglish,
+	PromoThingsISupport,
+	PromoTitle,
+} from "../components/C_Promo";
+import { VideoElement } from "../components/C_Video";
+import type ThreeJs from "../services/threejs";
+import { Banner, PromoParts } from "../static";
+import { colorfulBannerName } from "../utils/helpers/dom";
+import { IntersectionObserverHelper } from "../utils/helpers/intersectionObserver";
+import { PromoFunctions } from "../utils/helpers/promo";
+import {
+	HorizontalMiddleMouseScroll,
+	ScrollRevealAction,
+} from "../utils/helpers/scroll";
+import { Template } from "../utils/helpers/template";
 import Localize from "../utils/initLocalization";
-import ThreeJs from "../services/threeJs";
 
 class Promo extends HTMLElement {
 	private hmmsCleanupFunctions: (() => void)[] = [];
 	private promoTabCleanup: (() => void) | null = null;
+	private threeScene: ThreeJs | null = null;
+	private threeObserver: IntersectionObserverHelper | null = null;
+	private isThreeLoading: boolean = false;
 
 	constructor() {
 		super();
@@ -30,8 +36,51 @@ class Promo extends HTMLElement {
 	}
 
 	private handleThreeJsAnimation(): void {
-		const scene = new ThreeJs("#threeJsAnimationContainer");
-		scene.loadModel("../assets/3d/desk.glb");
+		const container = this.querySelector("#threeJsAnimationContainer");
+		if (!container) {
+			console.error("Unable to find Three.js animation container.");
+			return;
+		}
+
+		this.threeObserver?.disconnect();
+		this.threeObserver = new IntersectionObserverHelper({
+			// Start downloading before the section scrolls into view so the
+			// model is ready by the time it becomes visible.
+			rootMargin: "800px 0px",
+			threshold: 0,
+			onEnter: () => {
+				void this.loadThreeJs();
+			},
+		});
+		this.threeObserver.observe(container);
+	}
+
+	private async loadThreeJs(): Promise<void> {
+		if (this.isThreeLoading || this.threeScene || !this.isConnected) {
+			return;
+		}
+
+		this.isThreeLoading = true;
+		try {
+			const { default: ThreeJsScene } = await import("../services/threejs");
+
+			// The component may have been swapped out (HTMX) while the async
+			// chunk was loading.
+			if (!this.isConnected) {
+				return;
+			}
+
+			this.threeScene = new ThreeJsScene("#threeJsAnimationContainer");
+			this.threeScene.loadModel("../assets/3d/desk.glb");
+
+			// No need to keep observing once the scene is initialised. Errors
+			// keep the observer alive so a later scroll can retry.
+			this.threeObserver?.disconnect();
+		} catch (error: unknown) {
+			console.error("Failed to initialise the Three.js scene:", error);
+		} finally {
+			this.isThreeLoading = false;
+		}
 	}
 
 	private handlePromoElements(): void {
@@ -90,12 +139,24 @@ class Promo extends HTMLElement {
 
 	disconnectedCallback(): void {
 		// Call all stored cleanup functions when the component is disconnected
-		this.hmmsCleanupFunctions.forEach((cleanup) => cleanup());
+		for (const cleanup of this.hmmsCleanupFunctions) {
+			cleanup();
+		}
 		this.hmmsCleanupFunctions = []; // Clear the array
 
 		if (this.promoTabCleanup) {
 			this.promoTabCleanup();
 			this.promoTabCleanup = null;
+		}
+
+		if (this.threeObserver) {
+			this.threeObserver.disconnect();
+			this.threeObserver = null;
+		}
+
+		if (this.threeScene) {
+			this.threeScene.dispose();
+			this.threeScene = null;
 		}
 	}
 }
@@ -150,7 +211,7 @@ class PromoTemplate {
                         ${this.threeJsAnimationContainer()}
                     </div>
                     <div class="promo-support-container-parent">
-                        <div>${new PromoTitle(Localize.translate("common:support:title") + "*")}</div>
+                        <div>${new PromoTitle(`${Localize.translate("common:support:title")}*`)}</div>
                         <div class="promo-support-container row col-12 mx-auto d-flex flex-column gap-2 align-items-center justify-content-center rounded-5">
                             ${this.thingsISupport()}
                             <span class="text-center text-italic mb-3">*:${Localize.translate("common:support:supportMsg")}</span>

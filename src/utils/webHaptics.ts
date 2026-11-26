@@ -1,4 +1,4 @@
-import { WebHaptics, defaultPatterns } from "web-haptics";
+import { defaultPatterns, WebHaptics } from "web-haptics";
 import type * as type from "../ts/interfaces/i.global";
 
 class CustomWebHaptics {

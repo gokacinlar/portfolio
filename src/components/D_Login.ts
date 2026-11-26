@@ -1,5 +1,5 @@
-import { Template } from "../utils/helpers/template";
 import type { RequiredCallbacksOnComponent } from "../ts/interfaces/i.callback";
+import { Template } from "../utils/helpers/template";
 
 class ClientSideLoginPage
 	extends HTMLElement

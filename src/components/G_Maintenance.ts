@@ -1,5 +1,5 @@
-import Localize from "../utils/initLocalization";
 import { Template } from "../utils/helpers/template";
+import Localize from "../utils/initLocalization";
 
 const maintenanceMessage = Localize.translate("common:maintenance:status");
 

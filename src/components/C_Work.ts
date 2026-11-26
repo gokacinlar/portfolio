@@ -1,5 +1,5 @@
-import Localize from "../utils/initLocalization";
 import type * as iFace from "../ts/interfaces/i.global";
+import Localize from "../utils/initLocalization";
 
 export class WorkButton {
 	public render(

@@ -1,10 +1,10 @@
-import { loadWeb3Forms, formState } from "../utils/form";
-import { addBackgroundBasedOnVerticalScroll } from "../utils/helpers/scroll";
 import { AboutData } from "../static";
-import { renderEmailForm } from "./A_EmailForm";
-import Accordion from "./A_Accordion";
 import type * as Type from "../ts/types/types";
+import { formState, loadWeb3Forms } from "../utils/form";
+import { addBackgroundBasedOnVerticalScroll } from "../utils/helpers/scroll";
 import Localize from "../utils/initLocalization";
+import Accordion from "./A_Accordion";
+import { renderEmailForm } from "./A_EmailForm";
 
 class ScrollSpy {
 	private bgCleanup: (() => void) | null = null;
@@ -42,17 +42,17 @@ class ScrollSpy {
                             <hr class="w-25">
                         </div>
                         ${this.renderTable(
-													[
-														Localize.translate(
-															"common:about:table:institution",
-														),
-														Localize.translate("common:about:table:field"),
-														Localize.translate("common:about:table:degree"),
-														Localize.translate("common:about:table:date"),
-													],
-													AboutData.educationRows,
-													"eduTable",
-												)}
+			[
+				Localize.translate(
+					"common:about:table:institution",
+				),
+				Localize.translate("common:about:table:field"),
+				Localize.translate("common:about:table:degree"),
+				Localize.translate("common:about:table:date"),
+			],
+			AboutData.educationRows,
+			"eduTable",
+		)}
                     </div>
                     <div>
                         <div>
@@ -77,20 +77,20 @@ class ScrollSpy {
                         </div>
                         <div>
                             ${this.renderTable(
-															[
-																Localize.translate(
-																	"common:about:table:category",
-																),
-																Localize.translate(
-																	"common:about:table:technologies",
-																),
-																Localize.translate(
-																	"common:about:table:librariesTools",
-																),
-															],
-															AboutData.stackRows,
-															"stackTable",
-														)}
+			[
+				Localize.translate(
+					"common:about:table:category",
+				),
+				Localize.translate(
+					"common:about:table:technologies",
+				),
+				Localize.translate(
+					"common:about:table:librariesTools",
+				),
+			],
+			AboutData.stackRows,
+			"stackTable",
+		)}
                         </div>
                     </div>
                     <div>

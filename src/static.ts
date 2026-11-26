@@ -1,7 +1,7 @@
-import { formatDate } from "./utils/helpers/date";
-import GetSiteVersionNumber from "./utils/webScraper";
 import type * as Type from "./ts/types/types";
+import { formatDate } from "./utils/helpers/date";
 import Localize from "./utils/initLocalization";
+import GetSiteVersionNumber from "./utils/webScraper";
 
 interface Principle {
 	title: string;

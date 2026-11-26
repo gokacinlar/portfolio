@@ -1,6 +1,7 @@
 // Components
-import { Template } from "../utils/helpers/template";
+
 import { FooterLinks } from "../static";
+import { Template } from "../utils/helpers/template";
 import Localize from "../utils/initLocalization";
 
 class Footer extends HTMLElement {

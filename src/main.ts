@@ -4,13 +4,14 @@ import "./assets/scss/index.scss";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import * as bootstrap from "bootstrap";
+
 (window as any).bootstrap = bootstrap;
 // Libraries
 import "lazysizes";
 import * as OfflinePluginRuntime from "offline-plugin/runtime";
+import GoogleAnalytics from "./utils/gTag";
 // Utilities
 import { DarkLightMode } from "./utils/helpers/theme";
-import GoogleAnalytics from "./utils/gTag";
 import GetSiteVersionNumber from "./utils/webScraper";
 // Pages
 import "./pages/header";

@@ -8,7 +8,7 @@ interface ResponsiveNavBarElements {
 }
 
 class ResponsiveNavbar {
-	private static readonly isOffcanvasScrollable: boolean = false;
+	public static readonly isOffcanvasScrollable: boolean = false;
 	private static readonly NAVBAR_HEADER_LINKS: ResponsiveNavBarElements[] = [
 		{
 			title: Localize.translate("common:misc:github"),

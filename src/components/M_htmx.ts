@@ -1,6 +1,6 @@
 import DOMPurify from "dompurify";
-import CustomWebHaptics from "../utils/webHaptics";
 import type * as type from "../ts/interfaces/i.global";
+import CustomWebHaptics from "../utils/webHaptics";
 
 export class HtmxControls {
 	private webHaptics = new CustomWebHaptics();

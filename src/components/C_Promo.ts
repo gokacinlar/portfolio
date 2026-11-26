@@ -1,6 +1,6 @@
-import Localize from "../utils/initLocalization";
-import type * as Type from "../ts/types/types";
 import { PromoParts } from "../static";
+import type * as Type from "../ts/types/types";
+import Localize from "../utils/initLocalization";
 
 export class PromoTitle {
 	constructor(private titleText: string) {}

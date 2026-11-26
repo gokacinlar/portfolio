@@ -1,12 +1,12 @@
 import shuffleLetters from "shuffle-letters";
-import ValidateCaptcha from "../utils/validate_captcha";
-import { Template } from "../utils/helpers/template";
-import { HorizontalMiddleMouseScroll } from "../utils/helpers/scroll";
-import { insertApprovedScript } from "../utils/helpers/script";
-import { HeroImageWithLink } from "../components/C_Hero";
 import ScrollSpy from "../components/A_ScrollSpy";
-import Localize from "../utils/initLocalization";
+import { HeroImageWithLink } from "../components/C_Hero";
 import type * as iFace from "../ts/interfaces/i.global";
+import { insertApprovedScript } from "../utils/helpers/script";
+import { HorizontalMiddleMouseScroll } from "../utils/helpers/scroll";
+import { Template } from "../utils/helpers/template";
+import Localize from "../utils/initLocalization";
+import ValidateCaptcha from "../utils/validate_captcha";
 
 class About extends HTMLElement {
 	private hmmsCleanup: (() => void) | null = null;
@@ -212,7 +212,7 @@ class About extends HTMLElement {
 		return /*html*/ `
             <div class="d-flex flex-row flex-wrap align-items-start justify-content-evenly gap-1">
                 ${this.SocialsElements.map(
-			({ name, icon, href }) => `
+									({ name, icon, href }) => `
                     <div class="aside-section-socials mb-2 rounded-pill shadow-sm flex-grow-1">
                         <a href="${href}" hreflang="x-default" class="d-flex flex-row align-items-center gap-1 px-2 py-2 link-offset-2 link-offset-3-hover link-underline link-underline-opacity-0 link-underline-opacity-75-hover" 
                             target="_blank" title="${name}">
@@ -222,7 +222,7 @@ class About extends HTMLElement {
                         </a>
                     </div>
                 `,
-		).join("")}
+								).join("")}
             </div>
             <hr class="border border-2 border-secondary">
         `;

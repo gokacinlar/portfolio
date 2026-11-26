@@ -1,20 +1,20 @@
-import Localize from "../utils/initLocalization";
-import type * as iface from "../ts/interfaces/i.global";
-import { Template } from "../utils/helpers/template";
-import { DarkLightMode } from "../utils/helpers/theme";
-import { applyHapticsToModals } from "../utils/helpers/haptics";
-import {
-	listenForBootstrapModalEventDelegation,
-	insertModalsToDom,
-} from "../utils/bootstrap";
 import { HtmxControls } from "../components/M_htmx";
 import ResponsiveNavbar from "../components/responsive/R_navbar";
+import type * as iface from "../ts/interfaces/i.global";
+import {
+	insertModalsToDom,
+	listenForBootstrapModalEventDelegation,
+} from "../utils/bootstrap";
+import { applyHapticsToModals } from "../utils/helpers/haptics";
+import { Template } from "../utils/helpers/template";
+import { DarkLightMode } from "../utils/helpers/theme";
+import Localize from "../utils/initLocalization";
 import CustomWebHaptics from "../utils/webHaptics";
 import {
+	Routes,
+	defaultHtmxOptions as sharedDefaultHtmxOptions,
 	headerLeftIcon as sharedHeaderLeftIcon,
 	headerMiddleContent as sharedHeaderMiddleContent,
-	defaultHtmxOptions as sharedDefaultHtmxOptions,
-	Routes,
 } from "./headerShared";
 
 let darkLightModeInstance: DarkLightMode | null = null;

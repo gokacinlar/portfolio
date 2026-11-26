@@ -1,5 +1,5 @@
-import { Analytics, type AnalyticsInstance } from "analytics";
 import googleAnalytics from "@analytics/google-analytics";
+import { Analytics, type AnalyticsInstance } from "analytics";
 
 class GoogleAnalytics {
 	public static readonly ANALYTICS_KEY: Array<string> = [`${process.env.GTAG}`];
