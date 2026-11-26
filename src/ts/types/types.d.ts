@@ -35,12 +35,12 @@ type HTMXOptions = {
 	hxget: string;
 	hxtrigger: "click" | "change" | "mouseover";
 	hxswap:
-	| "innerHTML transition:true"
-	| "outerHTML"
-	| "beforebegin"
-	| "afterbegin"
-	| "beforeend"
-	| "afterend";
+		| "innerHTML transition:true"
+		| "outerHTML"
+		| "beforebegin"
+		| "afterbegin"
+		| "beforeend"
+		| "afterend";
 	hxpushurl: boolean;
 };
 
@@ -61,13 +61,13 @@ type TableRow = string[];
 type NonceElement = HTMLScriptElement | HTMLStyleElement;
 
 export type {
+	Education,
 	GenericString,
+	HTMXOptions,
+	NavLink,
+	NonceElement,
 	PromoCardData,
 	PromoSkills,
 	PromoSocials,
-	HTMXOptions,
-	Education,
-	NavLink,
 	TableRow,
-	NonceElement
 };

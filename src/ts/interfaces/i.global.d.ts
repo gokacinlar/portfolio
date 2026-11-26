@@ -272,3 +272,12 @@ export interface ScriptAttributes {
 	nonce?: string;
 	crossorigin?: "anonymous" | "use-credentials";
 }
+
+export interface IntersectionObserverHelperOptions {
+	rootMargin?: string;
+	threshold?: number | number[];
+	once?: boolean;
+	root?: Element | Document | null;
+	onEnter?: (entry: IntersectionObserverEntry | null) => void;
+	onExit?: (entry: IntersectionObserverEntry | null) => void;
+}
