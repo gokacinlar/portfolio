@@ -18,6 +18,7 @@
  */
 
 import { NodeIO } from "@gltf-transform/core";
+import { EXTTextureWebP } from "@gltf-transform/extensions";
 import { dedup, prune, quantize, weld } from "@gltf-transform/functions";
 import sharp from "sharp";
 
@@ -27,8 +28,11 @@ const MAX_TEXTURE_SIZE = 2048;
 const WEBP_QUALITY = 80;
 
 async function main(): Promise<void> {
-	const io = new NodeIO();
+	// EXT_texture_webp must be registered so glTF-Transform emits a valid
+	// document (and extensionsUsed) for the WebP textures written below.
+	const io = new NodeIO().registerExtensions([EXTTextureWebP]);
 	const document = await io.read(INPUT);
+	document.createExtension(EXTTextureWebP).setRequired(true);
 
 	// 1. Re-encode embedded PNG textures as WebP (biggest win: ~11 MB -> ~2-3 MB).
 	for (const texture of document.getRoot().listTextures()) {
