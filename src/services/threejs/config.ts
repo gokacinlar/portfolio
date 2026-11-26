@@ -1,0 +1,12 @@
+export const AMBIENT_COLOR = "#D4A25B";
+export const AMBIENT_LIGHT_INTENSITY = 0.6;
+export const MODEL_AMBIENT_LIGHT_INTENSITY = 0.5;
+export const DIRECTIONAL_LIGHT_INTENSITY = 0.8;
+export const CAMERA_FOV = 75;
+export const CAMERA_NEAR = 0.1;
+export const CAMERA_FAR = 1000;
+export const CAMERA_Z = 5;
+export const CONTROLS_DAMPING_FACTOR = 0.05;
+export const CONTROLS_AUTO_ROTATE_SPEED = 4;
+export const RENDER_VISIBILITY_ROOT_MARGIN = "10px";
+export const RENDER_VISIBILITY_THRESHOLD = 0.05;
