@@ -283,10 +283,7 @@
 						"Basic materials included",
 						"Email support"
 					],
-					"excludedFeatures": [
-						"1:1 live mentoring",
-						"Personal roadmap"
-					],
+					"excludedFeatures": ["1:1 live mentoring", "Personal roadmap"],
 					"buttonLabel": "Contact to Book",
 					"buttonIcon": "bi-people-fill"
 				},
@@ -301,10 +298,7 @@
 						"Basic materials included",
 						"Email support"
 					],
-					"excludedFeatures": [
-						"1:1 live mentoring",
-						"Personal roadmap"
-					],
+					"excludedFeatures": ["1:1 live mentoring", "Personal roadmap"],
 					"buttonLabel": "Contact to Book",
 					"buttonIcon": "bi-people-fill"
 				},

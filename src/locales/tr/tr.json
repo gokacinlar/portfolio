@@ -283,10 +283,7 @@
 						"Temel materyaller dahil",
 						"E-posta desteği"
 					],
-					"excludedFeatures": [
-						"1:1 canlı mentorluk",
-						"Kişisel yol haritası"
-					],
+					"excludedFeatures": ["1:1 canlı mentorluk", "Kişisel yol haritası"],
 					"buttonLabel": "Rezervasyon İçin İletişim",
 					"buttonIcon": "bi-people-fill"
 				},
@@ -301,10 +298,7 @@
 						"Temel materyaller dahil",
 						"E-posta desteği"
 					],
-					"excludedFeatures": [
-						"1:1 canlı mentorluk",
-						"Kişisel yol haritası"
-					],
+					"excludedFeatures": ["1:1 canlı mentorluk", "Kişisel yol haritası"],
 					"buttonLabel": "Rezervasyon İçin İletişim",
 					"buttonIcon": "bi-people-fill"
 				},
