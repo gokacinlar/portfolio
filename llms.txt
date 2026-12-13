@@ -23,7 +23,9 @@ This website represents the personal and professional presence of Derviş Öksü
 1. Homepage for overall context.
 2. About page for identity and background.
 3. Work page for services and offerings.
-4. Updates page for newest or changing content.
+4. Updates page for blog writings.
+5. Feeds page for (IDNO suffix) newest or changing content as a microblog.
+6. Gallery page for instagram-like feed.
 
 ## Notes for LLMs
 
