@@ -13,8 +13,7 @@ class ScrollToTopButton extends BaseComponent {
 
 	constructor() {
 		super();
-		this.className =
-			"scroll-to-top-div rounded-pill slide-from-right shadow-lg";
+		this.className = "scroll-to-top-div rounded-pill shadow-lg";
 	}
 
 	private content(): string {
@@ -76,10 +75,6 @@ class ScrollToTopButton extends BaseComponent {
 		const prefersReducedMotion = window.matchMedia(
 			"(prefers-reduced-motion: reduce)",
 		).matches;
-
-		if (prefersReducedMotion) {
-			this.classList.remove("slide-from-right");
-		}
 
 		window.scrollTo({
 			top: ScrollToTopButton.TOP_VAL,
