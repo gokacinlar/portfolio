@@ -42,6 +42,7 @@ type HTMXOptions = {
 		| "beforeend"
 		| "afterend";
 	hxpushurl: boolean;
+	hxtarget?: string;
 };
 
 type Education = {

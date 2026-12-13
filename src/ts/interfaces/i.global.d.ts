@@ -44,6 +44,7 @@ export interface HTMXOptions {
 	| "beforeend"
 	| "afterend";
 	hxpushurl: boolean;
+	hxtarget?: string;
 }
 
 export interface NavLink {
