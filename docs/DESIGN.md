@@ -22,6 +22,7 @@
 
 - Background (bs-body-bg): #1F1F24
 - Text (bs-body-color): #FDF9FD
+- Eight (clr-eight): #131112
 
 ## Typography
 
@@ -57,3 +58,39 @@
 - Desktop Large: 1280px - 1439px
 - Large Screen: 1440px+
 - High Resolution: -webkit-min-device-pixel-ratio: 1.5, min-resolution: 144dpi
+
+
+## Button Edge Treatment (`.bee-color-btn`)
+
+Layered inset `box-shadow` (chamfered/"shiny" edges):
+
+```css
+box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.15),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.5),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.3);
+```
+
+## Featured Plan Card 3D Tilt (`#featuredPlans .featured-plan`)
+
+Applied via `vanilla-tilt` (`data-tilt`, `data-tilt-perspective="500"`):
+
+```css
+.featured-plan {
+    transform-style: preserve-3d;
+    transform: perspective(500px);
+}
+
+.featured-plan > .card-header {
+    transform: translateZ(20px);
+}
+
+.featured-plan > .card-body {
+    transform: translateZ(40px);
+}
+
+.featured-plan > .card-footer {
+    transform: translateZ(60px);
+}
+```
