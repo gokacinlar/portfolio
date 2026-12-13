@@ -50,14 +50,14 @@ export class WorkButton {
 
 		return /*html*/ `
             <a href="${button.url}"
-               class="btn btn-lg w-100 rounded-pill fw-medium d-inline-flex align-items-center justify-content-center gap-2 work-card-btn ${isSecondary ? variantClass : btnClass}"
-               data-action-type="${actionType}"
-               data-course-label="${parent.courseLabel}"
-               data-course-name="${parent.courseName}"
-               ${isSecondary ? `data-button-role="secondary"` : `data-button-role="primary"`}
-               target="_blank"
-               title="${label} - ${parent.courseName}"
-               aria-label="${label} for ${parent.courseName}">
+        class="btn btn-lg w-100 rounded-pill fw-medium d-inline-flex align-items-center justify-content-center gap-2 work-card-btn ${isSecondary ? variantClass : btnClass}"
+        data-action-type="${actionType}"
+        data-course-label="${parent.courseLabel}"
+        data-course-name="${parent.courseName}"
+        ${isSecondary ? `data-button-role="secondary"` : `data-button-role="primary"`}
+        target="_blank"
+        title="${label} - ${parent.courseName}"
+        aria-label="${label} for ${parent.courseName}">
                 ${finalIcon ? `<i class="bi ${finalIcon}" aria-hidden="true"></i>` : ""}
                 <span>${label}</span>
                 <i class="bi bi-box-arrow-up-right small" aria-hidden="true"></i>
@@ -244,31 +244,32 @@ export class WorkFeaturedCard {
 			{ courseName: tierLabel, courseLabel: plan.tier },
 			false,
 		);
+
 		const secondaryBtn = plan.secondaryButton
 			? (() => {
-					const secLabel = this.t(
-						`${tierKey}:secondaryButtonLabel`,
-						plan.secondaryButton!.label,
-					);
-					const secIcon = this.t(
-						`${tierKey}:secondaryButtonIcon`,
-						plan.secondaryButton!.icon ?? "",
-					);
-					const localizedSec = {
-						...plan.secondaryButton!,
-						label: secLabel,
-						...(secIcon
-							? { icon: secIcon }
-							: plan.secondaryButton!.icon
-								? { icon: plan.secondaryButton!.icon }
-								: {}),
-					} as iFace.WorkButtonConfig;
-					return this.buttonRenderer.render(
-						localizedSec,
-						{ courseName: tierLabel, courseLabel: plan.tier },
-						true,
-					);
-				})()
+				const secLabel = this.t(
+					`${tierKey}:secondaryButtonLabel`,
+					plan.secondaryButton!.label,
+				);
+				const secIcon = this.t(
+					`${tierKey}:secondaryButtonIcon`,
+					plan.secondaryButton!.icon ?? "",
+				);
+				const localizedSec = {
+					...plan.secondaryButton!,
+					label: secLabel,
+					...(secIcon
+						? { icon: secIcon }
+						: plan.secondaryButton!.icon
+							? { icon: plan.secondaryButton!.icon }
+							: {}),
+				} as iFace.WorkButtonConfig;
+				return this.buttonRenderer.render(
+					localizedSec,
+					{ courseName: tierLabel, courseLabel: plan.tier },
+					true,
+				);
+			})()
 			: "";
 
 		const cta = secondaryBtn
@@ -277,7 +278,11 @@ export class WorkFeaturedCard {
 
 		return /*html*/ `
             <div class="col d-flex">
-                <div class="card featured-plan h-100 w-100 d-flex flex-column rounded-4 ${tierClass} overflow-hidden ${isHighlighted ? "featured-plan--pro" : ""}">
+                <div class="card featured-plan h-100 w-100 d-flex flex-column rounded-4 ${tierClass} overflow-hidden ${isHighlighted ? "featured-plan--pro" : ""}" 
+					data-tilt 
+					data-tilt-perspective="3000"
+					data-tilt-speed="600"
+					>
                     <div class="card-header ${headerBg} border-0 px-3 px-md-4 py-3 py-md-4 text-center">
                         ${badge ? `<span class="badge rounded-pill text-bg-warning fw-bold px-3 py-2 mb-2">${badge}</span>` : ""}
                         <h3 class="h2 fw-bold mb-1">${tierLabel}</h3>
@@ -322,12 +327,12 @@ export class WorkFeaturedSection {
 	public render(plans: iFace.FeaturedPlanConfig[]): string {
 		const title =
 			Localize.translate("common:workPage:featured:title") !==
-			"common:workPage:featured:title"
+				"common:workPage:featured:title"
 				? Localize.translate("common:workPage:featured:title")
 				: "Most Popular Plans";
 		const subtitle =
 			Localize.translate("common:workPage:featured:subtitle") !==
-			"common:workPage:featured:subtitle"
+				"common:workPage:featured:subtitle"
 				? Localize.translate("common:workPage:featured:subtitle")
 				: "Pick the plan that fits your goal & upgrade anytime.";
 
