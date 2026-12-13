@@ -29,16 +29,14 @@ $sizes: (
 	icon: 72px,
 );
 $themes: (
-	light: (
-		clr-one: #fdf9fd,
+	light: (clr-one: #fdf9fd,
 		clr-two: #1f1f24,
 		clr-six: #fcd93a,
 		clr-eight: #f0ebf0,
 		bs-body-bg: #fdf9fd,
 		bs-body-color: #1f1f24,
 	),
-	dark: (
-		clr-one: #1f1f24,
+	dark: (clr-one: #1f1f24,
 		clr-two: #fdf9fd,
 		clr-six: #fcd93a,
 		clr-eight: #131112,
@@ -68,111 +66,93 @@ $themes: (
 	}
 }
 
-article {
-	@supports (text-wrap: pretty) {
-		text-wrap: pretty;
-	}
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-	@supports (text-wrap: balance) {
-		text-wrap: balance;
-	}
-}
-
-.htmx-animation {
-	animation: fade-in 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) alternate both;
-}
-
-@keyframes fade-in {
-	0% {
-		opacity: 0;
+@layer base {
+	article {
+		@supports (text-wrap: pretty) {
+			text-wrap: pretty;
+		}
 	}
 
-	100% {
-		opacity: 1;
-	}
-}
-
-.tooltip-animation {
-	animation: scale-in-top 0.66s cubic-bezier(0.785, 0.135, 0.15, 0.86) alternate
-		both;
-}
-
-@keyframes scale-in-top {
-	0% {
-		transform: scale(0);
-		transform-origin: 50% 0%;
-		opacity: 1;
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		@supports (text-wrap: balance) {
+			text-wrap: balance;
+		}
 	}
 
-	100% {
-		transform: scale(1);
-		transform-origin: 50% 0%;
-		opacity: 1;
-	}
-}
-
-.slide-from-right {
-	animation: slide-in-blurred-right 0.6s cubic-bezier(1, 0, 0, 1) alternate both;
-}
-
-@keyframes slide-in-blurred-right {
-	0% {
-		transform: translateX(1000px) scaleX(2.5) scaleY(0.2);
-		transform-origin: 0% 50%;
-		filter: blur(40px);
-		opacity: 0;
+	.htmx-animation {
+		animation: fade-in 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) alternate both;
 	}
 
-	100% {
-		transform: translateX(0) scaleY(1) scaleX(1);
-		transform-origin: 50% 50%;
-		filter: blur(0);
-		opacity: 1;
+	@keyframes fade-in {
+		0% {
+			opacity: 0;
+		}
+
+		100% {
+			opacity: 1;
+		}
 	}
-}
 
-.threejs-poster {
-	position: absolute;
-	top: 0;
-	left: 0;
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-	z-index: 1;
-	transition: opacity 0.8s ease-out;
-}
+	.tooltip-animation {
+		animation: scale-in-top 0.66s cubic-bezier(0.785, 0.135, 0.15, 0.86) alternate both;
+	}
 
-.threejs-poster-fallback {
-	position: absolute;
-	top: 0;
-	left: 0;
-	width: 100%;
-	height: 100%;
-	background: linear-gradient(135deg, #1f1f24 0%, #0f3d75 100%);
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	color: #fdf9fd;
-	font-size: clamp(2rem, 5vw, 4rem);
-	z-index: 1;
-	pointer-events: none;
-}
+	@keyframes scale-in-top {
+		0% {
+			transform: scale(0);
+			transform-origin: 50% 0%;
+			opacity: 1;
+		}
 
-.threejs-scene-container {
-	position: relative;
-	width: 100%;
-	height: 100%;
-	overflow: hidden;
+		100% {
+			transform: scale(1);
+			transform-origin: 50% 0%;
+			opacity: 1;
+		}
+	}
+
+	.threejs-poster {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		z-index: 1;
+		transition: opacity 0.8s ease-out;
+	}
+
+	.threejs-poster-fallback {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background: linear-gradient(135deg, #1f1f24 0%, #0f3d75 100%);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		color: #fdf9fd;
+		font-size: clamp(2rem, 5vw, 4rem);
+		z-index: 1;
+		pointer-events: none;
+	}
+
+	.threejs-scene-container {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		overflow: hidden;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {
+
 	*,
 	*::before,
 	*::after {

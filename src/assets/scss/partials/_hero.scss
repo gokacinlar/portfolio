@@ -3,133 +3,154 @@
 @use "../m_queries" as mquery;
 
 @layer init {
-    #hero {
-        min-block-size: var(--sizes-content);
-        background: var(--clr-eight);
-    }
+	#hero {
+		min-block-size: var(--sizes-content);
+		background: var(--clr-eight);
+	}
 
-    .hero-child {
-        @include mixin.responsive-flex-direction(breakpoint.$all-mobile-tablet-breakpoints, column-reverse);
-        @include mixin.responsive-flex-direction(breakpoint.$desktop-breakpoints, row);
-        @include mixin.responsive-styling(breakpoint.$all-mobile-tablet-breakpoints, padding, .75em);
+	.hero-child {
+		@include mixin.responsive-flex-direction(breakpoint.$all-mobile-tablet-breakpoints,
+			column-reverse);
+		@include mixin.responsive-flex-direction(breakpoint.$desktop-breakpoints,
+			row);
+		@include mixin.responsive-styling(breakpoint.$all-mobile-tablet-breakpoints,
+			padding,
+			0.75em);
 
-        @each $bp in breakpoint.$all-mobile-tablet-breakpoints {
-            @include mquery.responsive($bp) {
-                .hero-logo {
-                    --logo-mw: 256px;
+		@each $bp in breakpoint.$all-mobile-tablet-breakpoints {
+			@include mquery.responsive($bp) {
+				.hero-logo {
+					--logo-mw: 256px;
 
-                    inline-size: var(--logo-mw);
-                }
+					inline-size: var(--logo-mw);
+				}
 
-                .ocps-hero-img-container,
-                .ocps-container {
-                    min-inline-size: 100% !important;
-                }
+				.ocps-hero-img-container,
+				.ocps-container {
+					min-inline-size: 100% !important;
+				}
 
-                .ocps-container {
-                    margin-block-start: .75em !important;
-                    gap: .65rem !important;
-                }
+				.ocps-container {
+					margin-block-start: 0.75em !important;
+					gap: 0.65rem !important;
+				}
 
-                #mottosSection {
-                    padding-block-end: .55em !important;
-                }
+				#mottosSection {
+					padding-block-end: 0.55em !important;
+				}
 
-                .motto-element {
-                    font-size: .25em !important;
-                    font-weight: 400 !important;
-                    margin-block-end: .15em !important;
-                }
-            }
-        }
-    }
+				.motto-element {
+					font-size: 0.25em !important;
+					font-weight: 400 !important;
+					margin-block-end: 0.15em !important;
+				}
+			}
+		}
+	}
 
-    #threeJsAnimationContainer {
-        inline-size: 100%;
-        min-block-size: 400px;
-        position: relative;
-        overflow: hidden;
+	#threeJsAnimationContainer {
+		inline-size: 100%;
+		min-block-size: 400px;
+		position: relative;
+		overflow: hidden;
 
-        &::after {
-            content: "Learn, Work, Grow";
-            position: absolute;
-            inset: 0;
-            font-size: calc(5rem + 3.3vw);
-            font-weight: bolder;
-            text-align: center;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-grow: 1;
-            border-radius: 0;
-            z-index: 1;
-        }
+		&::after {
+			content: "Learn, Work, Grow";
+			position: absolute;
+			inset: 0;
+			font-size: calc(5rem + 3.3vw);
+			font-weight: bolder;
+			text-align: center;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			flex-grow: 1;
+			border-radius: 0;
+			z-index: 1;
+		}
 
-        canvas {
-            display: block;
-            inline-size: 100% !important;
-            block-size: 100% !important;
-            border-radius: 2rem !important
-        }
-    }
+		canvas {
+			display: block;
+			inline-size: 100% !important;
+			block-size: 100% !important;
+			border-radius: 2rem !important;
+		}
+	}
 
-    .hero-title-container {
-        @include mixin.responsive-styling(breakpoint.$all-mobile-tablet-breakpoints, margin-top, .75rem);
-    }
+	.hero-title-container {
+		@include mixin.responsive-styling(breakpoint.$all-mobile-tablet-breakpoints,
+			margin-top,
+			0.75rem);
+	}
 
-    .ocps-buttons {
-        @include mixin.responsive-styling(breakpoint.$all-mobile-tablet-breakpoints, flex-direction, column);
-        @include mixin.responsive-styling(breakpoint.$all-mobile-tablet-breakpoints, width, 100%);
-        @include mixin.responsive-styling(breakpoint.$desktop-breakpoints, padding-inline, 2rem);
-        @include mixin.responsive-styling(breakpoint.$desktop-small-breakpoints, padding-inline, .25rem);
-    }
+	.ocps-buttons {
+		@include mixin.responsive-styling(breakpoint.$all-mobile-tablet-breakpoints,
+			flex-direction,
+			column);
+		@include mixin.responsive-styling(breakpoint.$all-mobile-tablet-breakpoints,
+			width,
+			100%);
+		@include mixin.responsive-styling(breakpoint.$desktop-breakpoints,
+			padding-inline,
+			2rem);
+		@include mixin.responsive-styling(breakpoint.$desktop-small-breakpoints,
+			padding-inline,
+			0.25rem);
+	}
 
-    .hero-btn {
-        @include mixin.responsive-styling(breakpoint.$all-mobile-tablet-breakpoints, width, 100%);
-    }
+	.hero-btn {
+		@include mixin.responsive-styling(breakpoint.$all-mobile-tablet-breakpoints,
+			width,
+			100%);
+	}
 
-    #heroLogoBg {
-        @include mixin.responsive-styling(breakpoint.$all-mobile-tablet-breakpoints, background-position, center);
-        @include mixin.borderRadius(var(--rounded-xxl));
+	#heroLogoBg {
+		@include mixin.responsive-styling(breakpoint.$all-mobile-tablet-breakpoints,
+			background-position,
+			center);
+		@include mixin.borderRadius(var(--rounded-xxl));
 
-        background-image: radial-gradient(var(--clr-five) 10%, transparent 10%);
-        background-position: 5px 8px;
-        background-size: 24px 24px;
-    }
+		background-image: radial-gradient(var(--clr-five) 10%, transparent 10%);
+		background-position: 5px 8px;
+		background-size: 24px 24px;
+	}
 
-    .hero-logo {
-        inline-size: var(--sizes-logo);
-        block-size: auto;
-        object-fit: cover;
+	.hero-logo {
+		inline-size: var(--sizes-logo);
+		block-size: auto;
+		object-fit: cover;
 
-        @include mixin.borderRadius(50%);
-    }
+		@include mixin.borderRadius(50%);
+	}
 
-    .motto-element {
-        @include mixin.responsive-styling(breakpoint.$mobile-breakpoints, flex-grow, 1);
+	.motto-element {
+		@include mixin.responsive-styling(breakpoint.$mobile-breakpoints,
+			flex-grow,
+			1);
 
-        color: var(--clr-one);
-        background: var(--clr-two);
-        animation: fade-in-fwd 0.55s cubic-bezier(.25, .46, .45, .94) both;
-    }
+		color: var(--clr-one);
+		background: var(--clr-two);
+	}
 
-    #ocps {
-        min-block-size: 2ch;
+	#ocps {
+		min-block-size: 2ch;
 
-        @include mixin.responsive-styling(breakpoint.$mobile-breakpoints, min-height, 4ch);
-    }
+		@include mixin.responsive-styling(breakpoint.$mobile-breakpoints,
+			min-height,
+			4ch);
+	}
 
-    #mottosSection {
-        min-block-size: 8ch;
-    }
+	#mottosSection {
+		min-block-size: 8ch;
+	}
 
-    .cursor {
-        display: inline-block;
-        inline-size: 1ch;
-        animation: blink 1s step-end infinite;
-    }
+	.cursor {
+		display: inline-block;
+		inline-size: 1ch;
+		animation: blink 1s step-end infinite;
+	}
 
-    .post-lang-img {
-        inline-size: 32px;
-    }
+	.post-lang-img {
+		inline-size: 32px;
+	}
 }

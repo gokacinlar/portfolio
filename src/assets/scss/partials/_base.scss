@@ -28,6 +28,7 @@
 
     .bee-color-btn {
         @include mixin.custom-bee-color();
+        @include mixin.glassmorphism-effect();
     }
 
     .hr-btn-text {

@@ -1,3 +1,5 @@
+@use "layers";
+
 @use "reset" as *;
 @use "partials/static" as *;
 @use "globals";
@@ -15,9 +17,13 @@
 @use "partials/misc";
 @use "partials/blog";
 @use "partials/work";
+@use "partials/motion";
 
-* {
-    font-family: $font-family;
+@layer base {
+	* {
+		font-family: $font-family;
 
-    @include mixin.transition(background-color .25s ease-in-out, color .25s ease-in);
+		@include mixin.transition(background-color 0.25s ease-in-out,
+			color 0.25s ease-in);
+	}
 }

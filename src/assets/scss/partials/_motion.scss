@@ -1,0 +1,70 @@
+@use "../mixins" as mixin;
+
+@layer motion {
+
+	/* Dynamically inserted promo tab content */
+	.promo-tab-content {
+		@include mixin.enter-from(0, 0 10px, 0.3s);
+	}
+
+	.motto-element {
+		@include mixin.enter-from(0, 0 10px, 0.45s);
+	}
+
+	.promo-card-container>.card {
+		@include mixin.enter-from(0, 0 12px);
+	}
+
+	.promo-skills-fig {
+		@include mixin.enter-from(0, 0 10px);
+	}
+
+	@for $i from 1 through 8 {
+
+		.promo-card-container> :nth-child(#{$i}),
+		[id="promoSkillsContainer"]> :nth-child(#{$i}) {
+			transition-delay: #{($i - 1) * 45ms};
+		}
+	}
+
+	/* Blog content loaded asynchronously */
+	.blog-post {
+		@include mixin.enter-from(0, 0 12px, 0.4s);
+	}
+
+	.blog-post-link {
+		@include mixin.enter-from(0, 0 8px, 0.25s);
+	}
+
+	@for $i from 1 through 12 {
+		:is([id="blogAsideChild"], [id="offCanvasArea"]) .blog-post-link:nth-child(#{$i}) {
+			transition-delay: #{($i - 1) * 30ms};
+		}
+	}
+
+	/* Work page title cards */
+	.featured-title-card,
+	.still-unsure-card {
+		@include mixin.enter-from(0, 0 12px, 0.4s);
+	}
+
+	.modal-content {
+		opacity: 1;
+		scale: 1;
+
+		@media (prefers-reduced-motion: no-preference) {
+			transition:
+				opacity 0.3s ease-out,
+				scale 0.3s ease-out;
+
+			@starting-style {
+				opacity: 0;
+				scale: 0.95;
+			}
+		}
+	}
+
+	.scroll-to-top-div {
+		@include mixin.enter-from(0, 0 12px, 0.3s);
+	}
+}

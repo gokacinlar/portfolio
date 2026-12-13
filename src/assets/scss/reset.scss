@@ -1,13 +1,16 @@
-*,
-*::before,
-*::after {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+@layer reset {
 
-html {
-    text-size-adjust: none;
-    text-size-adjust: none;
-    -webkit-font-smoothing: antialiased;
+	*,
+	*::before,
+	*::after {
+		margin: 0;
+		padding: 0;
+		box-sizing: border-box;
+	}
+
+	html {
+		text-size-adjust: none;
+		text-size-adjust: none;
+		-webkit-font-smoothing: antialiased;
+	}
 }
