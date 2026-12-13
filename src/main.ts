@@ -13,6 +13,7 @@ import GoogleAnalytics from "./utils/gTag";
 // Utilities
 import { DarkLightMode } from "./utils/helpers/theme";
 import GetSiteVersionNumber from "./utils/webScraper";
+import "./utils/htmx";
 // Pages
 import "./pages/header";
 import "./pages/footer";
@@ -28,6 +29,7 @@ import "./components/M_Hero";
 import "./components/M_link";
 import "./components/M_image";
 import "./components/D_Login";
+import "./utils/tilt";
 
 let darkLightModeInstance: DarkLightMode | null = null;
 // Use singleton to avoid duplicate MediaQuery listeners (header also uses DarkLightMode)

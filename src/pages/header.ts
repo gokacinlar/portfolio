@@ -1,4 +1,3 @@
-import { HtmxControls } from "../components/M_htmx";
 import ResponsiveNavbar from "../components/responsive/R_navbar";
 import type * as iface from "../ts/interfaces/i.global";
 import {
@@ -8,11 +7,14 @@ import {
 import { applyHapticsToModals } from "../utils/helpers/haptics";
 import { Template } from "../utils/helpers/template";
 import { DarkLightMode } from "../utils/helpers/theme";
+import {
+	HtmxControls,
+	Routes,
+	defaultHtmxOptions as sharedDefaultHtmxOptions,
+} from "../utils/htmx";
 import Localize from "../utils/initLocalization";
 import CustomWebHaptics from "../utils/webHaptics";
 import {
-	Routes,
-	defaultHtmxOptions as sharedDefaultHtmxOptions,
 	headerLeftIcon as sharedHeaderLeftIcon,
 	headerMiddleContent as sharedHeaderMiddleContent,
 } from "./headerShared";

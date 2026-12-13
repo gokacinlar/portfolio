@@ -1,5 +1,4 @@
-import { HtmxControls } from "../components/M_htmx";
-import { Routes } from "../utils/helpers/routes";
+import { HtmxControls, Routes } from "../utils/htmx";
 import Localize from "../utils/initLocalization";
 
 export class HeaderHireButton extends HTMLElement {
